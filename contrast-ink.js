@@ -130,16 +130,16 @@
     }
 
     // On narrow desktops the rotating cards can pass under "work". Project
-    // their four corners with the same CSS matrices, leaving the gaps light.
+    // their four corners with the same CSS matrices, leaving the board visible in the gaps.
     function drawWheel(ctx, wheel, rect) {
       const rotor = wheel.firstElementChild;
-      if (!rotor.style.transform) return;
+      if (!rotor.style.transform || !rotor.firstElementChild) return;
       const camera = parseFloat(getComputedStyle(wheel).perspective);
       const side = parseFloat(getComputedStyle(rotor).height);
       const spine = new DOMMatrixReadOnly(rotor.style.transform);
       ctx.save();
       ctx.translate(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = getComputedStyle(rotor.firstElementChild).backgroundColor;
       for (const card of rotor.children) {
         const face = spine.multiply(new DOMMatrixReadOnly(card.style.transform));
         ctx.beginPath();

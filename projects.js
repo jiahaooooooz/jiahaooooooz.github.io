@@ -275,7 +275,7 @@ const projects = (() => {
     }
   }
 
-  const lazySource = "[data-srcset], [data-poster], [data-src]";
+  const lazySource = "[data-srcset], [data-poster], [data-src], [data-script]";
   // Story grids switch column counts at container breakpoints. Measure the
   // actual slot before setting srcset so the browser can account for DPR.
   function sizeShot(img, width, zoom = 1) {
@@ -350,6 +350,7 @@ const projects = (() => {
   }
 
   function prepareMedia(element) {
+    if (element.dataset.script) return loadScript(element, "low");
     // Load the sources of a picture or video together with its visible element.
     for (const media of [element, ...element.querySelectorAll(lazySource)]) {
       if (media.matches("img") && !media.closest(".project-cover")) {
@@ -978,13 +979,27 @@ const projects = (() => {
     }
   }
 
-  function loadScript(element) {
-    if (!element?.dataset.script) return;
-    const script = document.createElement("script");
-    script.src = element.dataset.script;
-    script.onerror = () => { element.dataset.script = script.src; };
+  // Adjacent boards can share a script, but each starts only on its own
+  // approach or menu jump, including when the first request is still pending.
+  const scriptLoads = new Map();
+  function loadScript(element, priority = "auto") {
+    const src = element?.dataset.script;
+    if (!src) return;
     delete element.dataset.script;
-    document.head.append(script);
+    if (!scriptLoads.has(src)) {
+      const script = document.createElement("script");
+      script.fetchPriority = priority;
+      script.src = src;
+      scriptLoads.set(src, new Promise((resolve, reject) => {
+        script.onload = () => resolve();
+        script.onerror = () => { scriptLoads.delete(src); reject(); };
+      }));
+      document.head.append(script);
+    }
+    scriptLoads.get(src).then(
+      () => element.dispatchEvent(new Event("scriptready")),
+      () => { element.dataset.script = src; }
+    );
   }
 
   function show(route) {

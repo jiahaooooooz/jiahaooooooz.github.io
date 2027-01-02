@@ -117,9 +117,37 @@ DEALINGS IN THE SOFTWARE.
     const x = event.clientX - box.left - box.width / 2;
     const y = event.clientY - box.top - box.height / 2;
     const distance = Math.hypot(x, y);
-    const reach = Math.max(60, Math.min(box.width, box.height) * .28);
+    // Preserve the original 16:9 tracking distance on the taller phone board.
+    const reach = Math.max(60, box.width * 9 / 16 * .28);
     const turn = Math.min(.85, .9 * Math.tanh(distance / reach)) / (distance || 1);
     look(x * turn, y * turn);
+  }
+
+  // Capture on the face for taps, and on the surrounding pad for drags
+  // started beside it. Capturing every touch on the board would retarget clicks.
+  const tracker = stage.querySelector(".bot-tracker");
+  let finger, dragged = false;
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    if (event.pointerType !== "touch" || !tracker.contains(event.target)) return;
+    const target = bot.contains(event.target) ? bot : tracker;
+    target.setPointerCapture(event.pointerId);
+    finger = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    aim(event);
+  });
+  function follow(event) {
+    if (event.pointerType === "touch") {
+      if (finger?.id !== event.pointerId) return;
+      if (Math.hypot(event.clientX - finger.x, event.clientY - finger.y) >= 6) dragged = true;
+    } else if (finger) return;
+    aim(event);
+  }
+  function releaseGaze(event) {
+    if (!finger || (event.type !== "blur" && event.pointerId !== finger.id)) return;
+    if (event.type !== "pointerup") dragged = true;
+    finger = null;
+    look();
   }
 
   // The 120px face spans 100 SVG units. Use circular corners, R32 in CSS pixels.
@@ -232,6 +260,7 @@ DEALINGS IN THE SOFTWARE.
   // send two separate clicks without a dblclick event.
   let tap, tapTimer;
   function activate(event) {
+    if (dragged && event.type === "click" && event.detail) return;
     const x = event.clientX || 0, y = event.clientY || 0;
     const onBot = bot.contains(event.target);
     const doubleTap = tap && Math.hypot(x - tap.x, y - tap.y) <= 24;
@@ -281,6 +310,7 @@ DEALINGS IN THE SOFTWARE.
     clearTimeout(blinkTimer);
     blinkStart = -Infinity;
     if (!active) {
+      finger = null;
       cancelAnimationFrame(frame);
       frame = previousTime = 0;
       clearTimeout(tapTimer);
@@ -293,9 +323,10 @@ DEALINGS IN THE SOFTWARE.
     drawEyes(1);
   }
 
-  stage.addEventListener("pointermove", aim, { passive: true });
-  stage.addEventListener("pointerleave", () => look());
-  stage.addEventListener("pointercancel", () => look());
+  stage.addEventListener("pointermove", follow, { passive: true });
+  stage.addEventListener("pointerleave", () => { if (!finger) look(); });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) stage.addEventListener(type, releaseGaze);
+  window.addEventListener("blur", releaseGaze);
   stage.addEventListener("click", activate);
   bot.addEventListener("keydown", event => {
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -477,7 +508,7 @@ DEALINGS IN THE SOFTWARE.
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.moving) {
       if (!dx && !dy) return;
-      if (event.pointerType === "touch" && (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy))) return;
+      if (event.pointerType === "touch" && Math.hypot(dx, dy) < 4) return;
       dismissHint();
     }
     const delta = dx * drag.scale;
@@ -488,9 +519,7 @@ DEALINGS IN THE SOFTWARE.
     drag.y = event.clientY;
     drag.time = event.timeStamp;
     angle += delta;
-    if (event.pointerType !== "touch") {
-      pitch = Math.max(-70, Math.min(70, pitch - dy * drag.scale * .8));
-    }
+    pitch = Math.max(-70, Math.min(70, pitch - dy * drag.scale * .8));
     paint();
   });
   function release(event) {

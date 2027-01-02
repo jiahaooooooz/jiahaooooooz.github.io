@@ -40,7 +40,9 @@
   color: white;
 }
 .project-content > * { flex: none; }
-.project-content[data-type="pending"] { opacity: 0; }
+/* The static cover is all text. Keep it readable in the system face
+   until the complete set of MiSans ranges is ready for one swap. */
+.project-cover:not([data-static]) .project-content[data-type="pending"] { opacity: 0; }
 :is(.project-content, .project-body > *, .part-index h2, .topic-block h3, .topic-block p)[data-type="ready"] {
   font-family: var(--work-face), "PingFang SC", sans-serif;
   --heading-weight: 450;
@@ -332,6 +334,12 @@
 /* On iPhone the full photograph must stay in the document, including the
    strip behind Safari's toolbar. Scroll only the paper above the photograph. */
 :root.is-iphone.is-long-work main { padding-top: 0; }
+/* Keep the full-height reader and its sticky index anchored to the same
+   viewport as the navigation, even while Safari resizes its toolbar. */
+:root.is-iphone.is-long-work main:has(> #other-view:not([hidden])) {
+  position: fixed;
+  inset: 0;
+}
 :root.is-iphone.is-long-work .project-cover { position: absolute; }
 .is-iphone.is-long-work .project-content {
   height: calc(min(100svh, var(--work-viewport)) - var(--media-top));
@@ -550,9 +558,21 @@
 .topic-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--margin); }
 .topic-block :is(h3, h4) { font: inherit; }
 .topic-block h3 { color: #A3A3A3; font-weight: var(--heading-weight, 600); }
-/* Work 7 uses the common 40% cover tint over white until it has artwork. */
-#other-cover { background-color: white; }
-#other-prototypes { gap: var(--section-gap); }
+#other-cover { background-color: #1A1A1A; }
+#other-cover::before { content: none; background: transparent; }
+.is-phone #other-view .part-content { isolation: isolate; }
+/* A horizontal board needs 512px of column width for a 160px square
+   and two 64px margins. Switch just the boards, keeping the desktop index. */
+#other-view :is(.bot-stage, .other-board) {
+  aspect-ratio: 3 / 4;
+  --other-edge: 100cqi;
+}
+@container (width >= 512px) {
+  :root:not(.is-phone) #other-view :is(.bot-stage, .other-board) {
+    aspect-ratio: 16 / 9;
+    --other-edge: calc(100cqi * 9 / 16);
+  }
+}
 /* Let the longer return label use the gutter without moving the boards.
    Keep the menu's extra 16px for the bouncing dot, outside the hit area. */
 @media (max-width: 600px) {
@@ -561,15 +581,18 @@
   #other-view .work-index-track .next-work::before { right: 0; }
 }
 .other-board {
+  /* Keep the 480px square while the short-edge margins fall from 128px
+     to 64px. On very small boards use up to 32px less per side before
+     reducing the artwork below its 320px phone size (160px). */
+  --other-inset: clamp(32px, (var(--other-edge) - 160px) / 2, 64px);
+  --other-square: min(480px, var(--other-edge) - 2 * var(--other-inset));
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  aspect-ratio: 16 / 9;
   background: #1A1A1A;
 }
-/* The squares and film share a 480px height on the 1472 × 828 board. */
 .other-board > span {
-  width: calc(100% * 480 / 1472);
+  width: var(--other-square);
   aspect-ratio: 1;
   background: white;
 }
@@ -583,13 +606,12 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
   background-color: var(--bot-dark);
   color: white;
 }
 .bot-paper, .bot-bubble { position: absolute; }
-.decimal-stage, .letter-stage { position: relative; }
-#other-prototypes .action-toast {
+.decimal-stage, .letter-stage, .graphics-stage { position: relative; }
+#other-view .action-toast {
   position: absolute;
   top: var(--margin);
   right: var(--margin);

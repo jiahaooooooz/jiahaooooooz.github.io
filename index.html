@@ -7,8 +7,8 @@
   <title>Jiahao's Design</title>
   <link rel="icon" id="favicon" type="image/png" sizes="64x64" href="favicon-d497443c.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-ed32dbc3.png">
-  <script defer fetchpriority="high" src="projects.js?v=77d598f7"></script>
-  <script defer fetchpriority="high" src="contrast-ink.js?v=e4bc75ba"></script>
+  <script defer fetchpriority="high" src="projects.js?v=86a7fa5a"></script>
+  <script defer fetchpriority="high" src="contrast-ink.js?v=c1cebddc"></script>
   <script defer fetchpriority="high" src="home.js?v=ad8a59a0"></script>
   <script>
     // Published URLs are descriptive. The renderer and frame inspector keep
@@ -27,7 +27,7 @@
       [workPath("#work/liquid-glass"), "glass.css?v=ff0b39d9"],
       [workPath("#work/match"), "match.css?v=06e21e4c"],
       [workPath("#work/kuaishou"), "kuaishou.css?v=4c22e384"],
-      [workPath("#work/other"), "bot.css?v=30e64bb1"]
+      [workPath("#work/other"), "bot.css?v=59e9caef"]
     ]);
     const firstPrints = new Map([
       [workPath("#work/tools"), {
@@ -147,8 +147,8 @@
     }
   </script>
   <link rel="stylesheet" href="home.css?v=74058955">
-  <link rel="stylesheet" href="assets/work-fonts/misans.css?v=ff7fa4a8">
-  <link rel="stylesheet" href="project.css?v=fc20386d">
+  <link rel="stylesheet" href="assets/work-fonts/misans.css?v=ea401fca">
+  <link rel="stylesheet" href="project.css?v=6babaa4f">
 </head>
 <body>
   <!-- White at or below 70% luma, #1A1A1A above it. -->
@@ -2034,13 +2034,13 @@
           </section>
           <section aria-labelledby="other-overview">
             <h2 id="other-overview">概括</h2>
-            <p>这些作品源于个人兴趣和日常观察，涵盖工具开发、创意原型、平面设计、装置艺术、纸媒手绘等。我尝试用不同的媒介表达想法，也借此展现产品设计之外的技术素养、创作视角和审美判断。</p>
+            <p>其他作品源于兴趣与日常观察，涵盖工具开发、创意原型、平面设计、纸媒手绘与装置艺术。通过多元媒介的实践，探索设计表达的更多可能，展现产品设计之外的技术素养、创作视角与审美判断。</p>
           </section>
         </div>
       </div>
     </article>
 
-    <div id="other-view" class="project-body" data-chapter-script="bot.js?v=87cc3a69" data-wrap-label="回到首个作品" hidden>
+    <div id="other-view" class="project-body" data-chapter-script="bot.js?v=ddd3a027" data-wrap-label="回到首个作品" hidden>
       <section class="project-part" aria-labelledby="other-title">
         <nav class="part-index" aria-labelledby="other-title">
           <h2 id="other-title" tabindex="-1"><span class="part-number">7.1</span> <span>综合设计</span></h2>
@@ -2049,9 +2049,8 @@
               <button type="button" id="other-prototypes-link" aria-controls="other-prototypes" aria-current="location"><span>交互原型</span></button>
               <button type="button" id="other-motion-link" aria-controls="other-motion"><span>动效设计</span></button>
               <button type="button" id="other-graphics-link" aria-controls="other-graphics"><span>平面设计</span></button>
-              <button type="button" id="other-modeling-link" aria-controls="other-modeling"><span>三维建模</span></button>
+              <button type="button" id="other-modeling-link" aria-controls="other-modeling"><span>建模与手绘</span></button>
               <button type="button" id="other-installation-link" aria-controls="other-installation"><span>装置艺术</span></button>
-              <button type="button" id="other-drawing-link" aria-controls="other-drawing"><span>纸媒手绘</span></button>
               <img class="part-marker" width="20" height="20" data-src="assets/story/marker.svg" alt="">
             </div>
           </div>
@@ -2059,21 +2058,35 @@
         <div class="part-content">
           <section id="other-prototypes" class="part-topic" aria-labelledby="other-prototypes-link">
             <div class="topic-block">
+              <h3 id="letters-title">jiahaooooooz</h3>
+              <div class="other-board letter-stage" data-nav-surface>
+                <div class="letter-wheel" data-nav-surface="wheel" role="group" tabindex="0" aria-labelledby="letters-title"
+                  aria-description="左右拖动或按左右方向键旋转卡片。上下拖动可改变视角，按住保持，松开回到默认视角。" aria-keyshortcuts="ArrowLeft ArrowRight">
+                  <div class="letter-rotor" aria-hidden="true"></div>
+                </div>
+                <div class="action-toast" role="status" aria-hidden="true">
+                  <img width="20" height="20" data-icon="assets/story/toast-touch.svg?v=868813a8" alt=""><span>试试拖动卡片</span>
+                </div>
+              </div>
+            </div>
+            <div class="topic-block">
               <h3>Bot</h3>
               <div class="bot-stage" data-nav-surface="dynamic">
                 <canvas class="bot-paper" width="1" height="1" aria-hidden="true"></canvas>
-                <svg class="bot" width="132" height="132" viewBox="-5 -5 110 110" role="button" tabindex="0"
-                  aria-label="Bot，单击对话，双击切换形状和深浅色" aria-keyshortcuts="Enter Space">
-                  <defs>
-                    <clipPath id="bot-clip"><use href="#bot-body"/></clipPath>
-                    <clipPath id="bot-lids"><rect x="-5" y="-9" width="10" height="18"/></clipPath>
-                  </defs>
-                  <path id="bot-body" fill="currentColor" d="M50 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100Z"/>
-                  <g class="bot-eyes" fill="#1A1A1A" clip-path="url(#bot-clip)">
-                    <rect x="-5" y="-8.333333" width="10" height="16.666667" rx="5" transform="translate(40.5 50)" clip-path="url(#bot-lids)"/>
-                    <rect x="-5" y="-8.333333" width="10" height="16.666667" rx="5" transform="translate(59.5 50)" clip-path="url(#bot-lids)"/>
-                  </g>
-                </svg>
+                <div class="bot-tracker">
+                  <svg class="bot" width="132" height="132" viewBox="-5 -5 110 110" role="button" tabindex="0"
+                    aria-label="Bot，单击对话，双击切换形状和深浅色" aria-description="在画板中间拖动，眼睛会跟随手指。" aria-keyshortcuts="Enter Space">
+                    <defs>
+                      <clipPath id="bot-clip"><use href="#bot-body"/></clipPath>
+                      <clipPath id="bot-lids"><rect x="-5" y="-9" width="10" height="18"/></clipPath>
+                    </defs>
+                    <path id="bot-body" fill="currentColor" d="M50 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100Z"/>
+                    <g class="bot-eyes" fill="#1A1A1A" clip-path="url(#bot-clip)">
+                      <rect x="-5" y="-8.333333" width="10" height="16.666667" rx="5" transform="translate(40.5 50)" clip-path="url(#bot-lids)"/>
+                      <rect x="-5" y="-8.333333" width="10" height="16.666667" rx="5" transform="translate(59.5 50)" clip-path="url(#bot-lids)"/>
+                    </g>
+                  </svg>
+                </div>
                 <span class="bot-bubble" aria-hidden="true"></span>
                 <span class="sr-only" role="status"></span>
                 <div class="action-toast" role="status" aria-hidden="true">
@@ -2092,18 +2105,6 @@
                 </div>
               </div>
             </div>
-            <div class="topic-block">
-              <h3 id="letters-title">jiahaooooooz</h3>
-              <div class="other-board letter-stage" data-nav-surface>
-                <div class="letter-wheel" data-nav-surface="wheel" role="group" tabindex="0" aria-labelledby="letters-title"
-                  aria-description="左右拖动或按左右方向键旋转卡片。鼠标上下拖动可改变视角，按住保持，松开回到默认视角。" aria-keyshortcuts="ArrowLeft ArrowRight">
-                  <div class="letter-rotor" aria-hidden="true"></div>
-                </div>
-                <div class="action-toast" role="status" aria-hidden="true">
-                  <img width="20" height="20" data-icon="assets/story/toast-touch.svg?v=868813a8" alt=""><span>试试拖动卡片</span>
-                </div>
-              </div>
-            </div>
           </section>
           <hr>
           <section id="other-motion" class="part-topic" aria-labelledby="other-motion-link">
@@ -2115,15 +2116,35 @@
           <hr>
           <section id="other-graphics" class="part-topic" aria-labelledby="other-graphics-link">
             <div class="topic-block">
-              <h3>图形与构成</h3>
-              <div class="other-board" data-nav-surface aria-hidden="true"><span data-nav-surface></span></div>
+              <h3 id="graphics-title">图形与构成</h3>
+              <div class="other-board graphics-stage" data-gallery="graphics" data-nav-surface data-script="graphics.js?v=cc603293"
+                role="group" aria-labelledby="graphics-title" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight"
+                aria-description="悬停或按住图片暂停，长按黑色背景加速，按左右方向键逐张查看">
+                <div class="graphics-frame">
+                  <picture hidden><source type="image/avif"><img data-nav-surface alt="" fetchpriority="low" decoding="async" draggable="false"></picture>
+                  <picture hidden><source type="image/avif"><img data-nav-surface alt="" fetchpriority="low" decoding="async" draggable="false"></picture>
+                </div>
+                <div class="action-toast" role="status" aria-hidden="true">
+                  <img width="20" height="20" data-icon="assets/story/toast-touch.svg?v=868813a8" alt=""><span>试试长按背景</span>
+                </div>
+              </div>
             </div>
           </section>
           <hr>
           <section id="other-modeling" class="part-topic" aria-labelledby="other-modeling-link">
             <div class="topic-block">
-              <h3>Rhino 练习</h3>
-              <div class="other-board" data-nav-surface aria-hidden="true"><span data-nav-surface></span></div>
+              <h3 id="modeling-title">造型表现</h3>
+              <div class="other-board graphics-stage" data-gallery="modeling" data-nav-surface data-script="graphics.js?v=cc603293"
+                role="group" aria-labelledby="modeling-title" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight"
+                aria-description="悬停或按住图片暂停，长按黑色背景加速，按左右方向键逐张查看">
+                <div class="graphics-frame">
+                  <picture hidden><source type="image/avif"><img data-nav-surface alt="" fetchpriority="low" decoding="async" draggable="false"></picture>
+                  <picture hidden><source type="image/avif"><img data-nav-surface alt="" fetchpriority="low" decoding="async" draggable="false"></picture>
+                </div>
+                <div class="action-toast" role="status" aria-hidden="true">
+                  <img width="20" height="20" data-icon="assets/story/toast-touch.svg?v=868813a8" alt=""><span>试试长按背景</span>
+                </div>
+              </div>
             </div>
           </section>
           <hr>
@@ -2135,13 +2156,6 @@
                   data-poster="assets/other/installation.webp?v=e4c28388" data-loop-src="assets/other/installation.mp4?v=ab31aae1"
                   aria-label="社交的模糊与真相，装置现场的照片关系图和多屏影像"></video>
               </div>
-            </div>
-          </section>
-          <hr>
-          <section id="other-drawing" class="part-topic" aria-labelledby="other-drawing-link">
-            <div class="topic-block">
-              <h3>景观素描</h3>
-              <div class="other-board" data-nav-surface aria-hidden="true"><span data-nav-surface></span></div>
             </div>
           </section>
         </div>
