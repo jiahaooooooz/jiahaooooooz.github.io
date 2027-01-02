@@ -1,5 +1,28 @@
 #other-prototypes { --bot-size: 120px; }
-#other-prototypes .topic-block:has(:focus-visible) > h3 { color: #1A1A1A; }
+#other-view .topic-block:has(:focus-visible) > h3 { color: #1A1A1A; }
+
+/* The square stays fixed through each cut. Only the visible print catches hover. */
+.graphics-stage {
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.graphics-frame {
+  width: var(--other-square);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+}
+.graphics-frame picture { display: contents; }
+.graphics-frame img { grid-area: 1 / 1; height: 100%; width: auto; }
+.graphics-frame img.landscape { height: auto; width: 100%; }
+.graphics-frame img.phone-print {
+  --offset: calc(var(--other-square) * .01968);
+  box-shadow: var(--offset) var(--offset) calc(var(--offset) * 1.5) #00000014;
+}
 .bot-stage {
   --ink: #fff;
   --eyes: var(--bot-dark);
@@ -11,6 +34,19 @@
   touch-action: manipulation;
 }
 .bot-stage.is-light { background-color: var(--bot-light); --ink: var(--bot-dark); --eyes: #fff; }
+.bot-tracker { display: contents; }
+/* Keep a larger two-axis drag area around each subject and allow page
+   scrolling on all four sides of the portrait board. */
+.is-phone .bot-tracker, .is-phone .letter-wheel::before {
+  width: min(75cqi, 420px);
+  aspect-ratio: 1;
+}
+.is-phone .bot-tracker { display: grid; place-items: center; }
+.is-phone :is(.bot-tracker, .letter-wheel) {
+  touch-action: none;
+  touch-action: pinch-zoom;
+  -webkit-touch-callout: none;
+}
 .bot-paper {
   inset: 0;
   z-index: -1;
@@ -140,17 +176,13 @@
   }
 }
 
-/* Fit the entire projected fan in the same 480 × 480 slot as the other boards.
+/* Fit the entire projected fan in the same square as the other boards.
    At 10° tilt and 2500:260 perspective the furthest tip reaches 1.07835 sides. */
-#letters-title { text-transform: capitalize; }
-.letter-stage {
-  background: #F4F4F4;
-  overflow: clip;
-}
+.letter-stage { overflow: clip; }
 .letter-wheel {
-  --side: calc(100cqi * 480 / 1472 / 2.1567);
+  --side: calc(var(--other-square) / 2.1567);
   position: relative;
-  width: calc(100% * 480 / 1472);
+  width: var(--other-square);
   aspect-ratio: 1;
   perspective: calc(var(--side) * 2500 / 260);
   cursor: grab;
@@ -159,7 +191,14 @@
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.letter-wheel:focus-visible { background: radial-gradient(#0002, transparent 70%); }
+.letter-wheel:focus-visible { background: radial-gradient(#fff2, transparent 70%); }
+.is-phone .letter-wheel::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
 .letter-wheel:active { cursor: grabbing; }
 .letter-rotor, .letter-card {
   position: absolute;
@@ -173,7 +212,7 @@
   left: 50%;
   width: var(--side);
   transform-origin: left center;
-  background: #000000;
+  background: #fff;
   font-size: calc(var(--side) / 52);
 }
 /* Crop single glyphs from the same vector wordmark used in the header. */
